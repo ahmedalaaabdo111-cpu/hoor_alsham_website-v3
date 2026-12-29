@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم حور الشام | سيدي سالم</title>
+    <style>
+        :root {
+            --primary: #d97706;
+            --primary-dark: #b45309;
+            --accent: #b91c1c;
+            --success: #16a34a;
+            --dark: #111827;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+
+        /* شريط التنقل العلوي */
+        nav {
+            background: var(--dark); color: var(--white); padding: 0.9rem 1.5rem;
+            position: sticky; top: 0; z-index: 90; display: flex; justify-content: space-between;
+            align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); flex-wrap: wrap; gap: 10px;
+        }
+        .logo { font-size: 1.4rem; font-weight: bold; color: #fbbf24; display: flex; align-items: center; gap: 8px; }
+        .nav-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .nav-links a { color: var(--white); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: 0.2s; }
+        .nav-links a:hover { color: #fbbf24; }
+        .nav-admin-btn {
+            background: #374151; color: #fbbf24; border: 1px solid #fbbf24; padding: 0.45rem 0.9rem;
+            border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 0.85rem; transition: 0.2s;
+        }
+        .nav-admin-btn:hover { background: #fbbf24; color: var(--dark); }
+        .nav-cart-btn {
+            background: var(--accent); color: var(--white); border: none; padding: 0.5rem 1rem;
+            border-radius: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px;
+        }
+
+        /* الهيدر الرئيسي */
+        header {
+            background: linear-gradient(135deg, #7c2d12 0%, #b91c1c 50%, #d97706 100%);
+            color: var(--white); text-align: center; padding: 4rem 1.5rem;
+            border-bottom: 5px solid #fbbf24;
+        }
+        header .badge {
+            background: rgba(0,0,0,0.3); color: #fde68a; padding: 5px 15px;
+            border-radius: 20px; font-size: 0.9rem; display: inline-block; margin-bottom: 1rem;
+        }
+        header h1 { font-size: 2.6rem; color: #ffffff; margin-bottom: 0.8rem; }
+        header p { font-size: 1.1rem; max-width: 650px; margin: 0 auto 2rem; color: #fef3c7; }
+        .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            background: var(--primary); color: var(--white); padding: 0.75rem 1.6rem;
+            border: none; border-radius: 8px; font-size: 0.95rem; cursor: pointer;
+            text-decoration: none; font-weight: bold; transition: 0.2s; display: inline-block;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        .btn-outline { background: transparent; border: 2px solid var(--white); color: var(--white); }
+        .btn-outline:hover { background: var(--white); color: var(--dark); }
+        .btn-success { background: var(--success); }
+        .btn-danger { background: var(--accent); }
+
+        /* الحاوية والأقسام */
+        .container { max-width: 1150px; margin: 2.5rem auto; padding: 0 1.2rem; }
+        .section-header { text-align: center; margin-bottom: 2rem; }
+        .section-header h2 { font-size: 2rem; color: var(--accent); margin-bottom: 0.4rem; }
+        .section-header p { color: #64748b; }
+
+        /* شريط البحث والتصنيفات */
+        .filter-bar { display: flex; flex-direction: column; gap: 15px; margin-bottom: 2rem; align-items: center; }
+        .search-box {
+            width: 100%; max-width: 450px; padding: 0.75rem 1.2rem; border: 2px solid var(--border);
+            border-radius: 25px; font-size: 1rem; outline: none;
+        }
+        .search-box:focus { border-color: var(--primary); }
+        .tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .tab-btn {
+            padding: 0.6rem 1.3rem; border: 2px solid var(--primary); background: var(--white);
+            color: var(--dark); border-radius: 25px; cursor: pointer; font-weight: bold; transition: 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover { background: var(--primary); color: var(--white); }
+
+        /* شبكة المنيو */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.5rem; }
+        .card {
+            background: var(--white); border-radius: 14px; overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06); border: 1px solid var(--border);
+            display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card-media-top {
+            background: linear-gradient(135deg, #fef3c7, #fde68a); height: 170px;
+            display: flex; align-items: center; justify-content: center; font-size: 4rem; position: relative;
+            overflow: hidden;
+        }
+        .card-media-top img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .cat-tag {
+            position: absolute; top: 10px; right: 10px; background: rgba(17, 24, 39, 0.85); color: var(--white);
+            font-size: 0.75rem; padding: 3px 10px; border-radius: 12px; z-index: 2;
+        }
+        .discount-badge {
+            position: absolute; top: 10px; left: 10px; background: var(--accent); color: var(--white);
+            font-size: 0.8rem; font-weight: bold; padding: 3px 10px; border-radius: 12px; z-index: 2;
+        }
+        .card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--dark); }
+        .card p { color: #64748b; font-size: 0.9rem; margin-bottom: 1.2rem; }
+        .card-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px solid var(--border); padding-top: 0.9rem;
+        }
+        .price-wrap { display: flex; flex-direction: column; }
+        .old-price { text-decoration: line-through; color: #94a3b8; font-size: 0.85rem; }
+        .price { font-weight: bold; font-size: 1.2rem; color: var(--accent); }
+        .add-btn {
+            background: var(--primary); color: var(--white); border: none; padding: 0.5rem 1.1rem;
+            border-radius: 8px; font-weight: bold; cursor: pointer;
+        }
+        .add-btn:hover { background: var(--primary-dark); }
+
+        /* السلة الجانبية */
+        .cart-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.55); z-index: 150; display: none;
+        }
+        .cart-overlay.open { display: block; }
+        .cart-sidebar {
+            position: fixed; top: 0; left: -400px; width: 370px; max-width: 92vw; height: 100%;
+            background: var(--white); box-shadow: 4px 0 20px rgba(0,0,0,0.25); padding: 1.3rem;
+            transition: 0.3s; z-index: 200; display: flex; flex-direction: column; overflow-y: auto;
+        }
+        .cart-sidebar.open { left: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 0.8rem; }
+        .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--accent); font-weight: bold; }
+        .cart-items { flex: 1; min-height: 120px; overflow-y: auto; margin: 0.8rem 0; }
+        .cart-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.6rem 0; border-bottom: 1px solid var(--border); gap: 8px;
+        }
+        .qty-controls { display: flex; align-items: center; gap: 6px; }
+        .qty-btn { width: 25px; height: 25px; border: 1px solid var(--border); background: var(--light); border-radius: 4px; cursor: pointer; font-weight: bold; }
+        
+        /* قسم كود الخصم في السلة */
+        .promo-box { display: flex; gap: 6px; margin-bottom: 10px; }
+        .promo-box input { flex: 1; margin-bottom: 0 !important; text-transform: uppercase; }
+        .promo-box button { padding: 0 12px; border: none; background: var(--dark); color: white; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .summary-row { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 5px; }
+        .summary-total { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.15rem; border-top: 1px dashed var(--border); padding-top: 8px; margin-bottom: 10px; color: var(--accent); }
+
+        .cart-footer input, .cart-footer select, .cart-footer textarea {
+            width: 100%; padding: 0.6rem; margin-bottom: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem;
+        }
+
+        /* نافذة لوحة التحكم (Admin Modal) */
+        .modal-backdrop {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(17, 24, 39, 0.85); z-index: 300; display: none;
+            justify-content: center; align-items: center; padding: 15px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .admin-modal {
+            background: var(--white); width: 100%; max-width: 950px; max-height: 90vh;
+            border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        .admin-header {
+            background: var(--dark); color: #fbbf24; padding: 1rem 1.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .admin-tabs { display: flex; background: #e2e8f0; padding: 8px 15px; gap: 10px; }
+        .admin-tab {
+            padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; background: transparent;
+        }
+        .admin-tab.active { background: var(--white); color: var(--primary); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .admin-body { padding: 1.5rem; overflow-y: auto; flex: 1; }
+        .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 1rem; background: #f8fafc; padding: 1rem; border-radius: 8px; border: 1px solid var(--border); align-items: center; }
+        .admin-grid input, .admin-grid select { padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; width: 100%; }
+        .admin-table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.9rem; }
+        .admin-table th, .admin-table td { border: 1px solid var(--border); padding: 8px; vertical-align: middle; }
+        .admin-table th { background: #f1f5f9; }
+        .thumb-preview { width: 45px; height: 45px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; vertical-align: middle; }
+        .upload-label {
+            display: inline-block; background: #e2e8f0; color: var(--dark); padding: 8px 12px;
+            border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: bold; text-align: center;
+            border: 1px dashed #94a3b8; width: 100%;
+        }
+        .upload-label:hover { background: #cbd5e1; }
+
+        /* زر السلة العائم */
+        .floating-cart {
+            position: fixed; bottom: 20px; left: 20px; background: var(--accent);
+            color: var(--white); padding: 0.9rem 1.4rem; border-radius: 50px; border: none;
+            font-size: 1rem; font-weight: bold; cursor: pointer; box-shadow: 0 6px 16px rgba(185,28,28,0.4); z-index: 100;
+        }
+
+        /* الفروع والفوتر */
+        .branches-section { background: var(--dark); color: var(--white); padding: 3.5rem 1.2rem; margin-top: 4rem; }
+        .branches-grid { max-width: 1000px; margin: 2rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .branch-card { background: #1f2937; padding: 1.5rem; border-radius: 12px; border-right: 4px solid #fbbf24; }
+        .branch-card h3 { color: #fbbf24; margin-bottom: 0.6rem; font-size: 1.3rem; }
+        .branch-card p { color: #d1d5db; margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .phone-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+        .phone-pill { background: #374151; color: var(--white); text-decoration: none; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; }
+        .phone-pill:hover { background: var(--primary); }
+        .copyright { text-align: center; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #374151; color: #9ca3af; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">🥙 مطعم حور الشام</div>
+        <div class="nav-links">
+            <a href="#menu">المنيو</a>
+            <a href="#branches">فروعنا وأرقامنا</a>
+            <button class="nav-admin-btn" onclick="openAdminLogin()">⚙️ لوحة التحكم</button>
+            <button class="nav-cart-btn" onclick="toggleCart()">🛒 السلة (<span id="nav-cart-count">0</span>)</button>
+        </div>
+    </nav>
+
+    <header>
+        <div class="badge">📍 سيدي سالم - كفر الشيخ</div>
+        <h1>مطعم حور الشام للمأكولات السورية</h1>
+        <p>أصل الشاورما السوري، الفتات، البروستد، المشويات، والكريب بأعلى جودة وأسرع خدمة توصيل في سيدي سالم</p>
+        <div class="hero-actions">
+            <a href="#menu" class="btn">تصفح المنيو واطلب الآن</a>
+            <a href="#branches" class="btn btn-outline">أرقام الفروع والتوصيل</a>
+        </div>
+    </header>
+
+    <div class="container" id="menu">
+        <div class="section-header">
+            <h2>قائمة الطعام (المنيو)</h2>
+            <p>استخدم كود الخصم <strong>HOOR10</strong> للحصول على خصم 10% على طلبك!</p>
+        </div>
+
+        <div class="filter-bar">
+            <input type="text" class="search-box" id="search-input" placeholder="🔍 ابحث عن وجبة (مثال: شاورما، فتة، كريب، بروستد)..." oninput="renderMenu()">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="setCategory('all', this)">الكل</button>
+                <button class="tab-btn" onclick="setCategory('offers', this)">🔥 العروض والخصومات</button>
+                <button class="tab-btn" onclick="setCategory('shawarma', this)">شاورما وفتات</button>
+                <button class="tab-btn" onclick="setCategory('meals', this)">وجبات وبروستد</button>
+                <button class="tab-btn" onclick="setCategory('crepe', this)">كريب</button>
+                <button class="tab-btn" onclick="setCategory('sides', this)">مقبلات وإضافات</button>
+            </div>
+        </div>
+
+        <div class="menu-grid" id="menu-container"></div>
+    </div>
+
+    <button class="floating-cart" onclick="toggleCart()">🛒 سلة الطلبات (<span id="float-cart-count">0</span>)</button>
+
+    <!-- السلة الجانبية -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>🛒 سلة طلباتك</h3>
+            <button class="close-btn" onclick="toggleCart()">✖</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        
+        <div class="cart-footer">
+            <div class="promo-box">
+                <input type="text" id="promo-input" placeholder="كود الخصم (مثال: HOOR10)">
+                <button onclick="applyPromoCode()">تطبيق</button>
+            </div>
+            <div id="promo-msg" style="font-size:0.85rem; margin-bottom:8px; font-weight:bold;"></div>
+
+            <div class="summary-row">
+                <span>المجموع الفرعي:</span>
+                <span><span id="cart-subtotal">0</span> ج.م</span>
+            </div>
+            <div class="summary-row" id="discount-row" style="color:var(--success); display:none;">
+                <span>الخصم (<span id="applied-code-name"></span>):</span>
+                <span>- <span id="cart-discount">0</span> ج.م</span>
+            </div>
+            <div class="summary-total">
+                <span>الإجمالي النهائي:</span>
+                <span><span id="cart-total">0</span> ج.م</span>
+            </div>
+
+            <select id="branch-select">
+                <option value="201090065602">فرع شارع 23 يوليو (بجوار فودافون)</option>
+                <option value="201070852502">فرع التفتيش (طريق محرم)</option>
+            </select>
+            <input type="text" id="customer-name" placeholder="الاسم بالكامل *">
+            <input type="tel" id="customer-phone" placeholder="رقم الموبايل للتواصل *">
+            <input type="text" id="customer-address" placeholder="العنوان بالتفصيل (سيدي سالم) *">
+            <textarea id="customer-notes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+            <button class="btn btn-success" style="width: 100%;" onclick="sendWhatsApp()">📲 إرسال الطلب عبر واتساب</button>
+        </div>
+    </aside>
+
+    <!-- نافذة لوحة التحكم (Admin Panel) -->
+    <div class="modal-backdrop" id="admin-modal">
+        <div class="admin-modal">
+            <div class="admin-header">
+                <h3>⚙️ لوحة تحكم إدارة مطعم حور الشام</h3>
+                <button class="close-btn" style="color:white;" onclick="closeAdminModal()">✖</button>
+            </div>
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchAdminTab('admin-menu-tab', this)">🍔 إدارة الأصناف والصور</button>
+                <button class="admin-tab" onclick="switchAdminTab('admin-promo-tab', this)">🎟️ إدارة أكواد الخصم</button>
+            </div>
+            <div class="admin-body">
+                <!-- تبويب إدارة المنيو -->
+                <div id="admin-menu-tab">
+                    <h4 style="margin-bottom:10px;">إضافة صنف جديد مع صورة</h4>
+                    <div class="admin-grid">
+                        <input type="text" id="new-item-name" placeholder="اسم الصنف *">
+                        <input type="text" id="new-item-desc" placeholder="الوصف المختصر">
+                        <select id="new-item-cat">
+                            <option value="shawarma">شاورما وفتات</option>
+                            <option value="meals">وجبات وبروستد</option>
+                            <option value="crepe">كريب</option>
+                            <option value="sides">مقبلات وإضافات</option>
+                        </select>
+                        <input type="number" id="new-item-price" placeholder="السعر الحالي (ج.م) *">
+                        <input type="number" id="new-item-old-price" placeholder="السعر قبل الخصم (اختياري)">
+                        
+                        <div>
+                            <label class="upload-label" for="new-item-file" id="new-file-label">📷 اختر صورة من الجهاز</label>
+                            <input type="file" id="new-item-file" accept="image/*" style="display:none;" onchange="handleNewImageSelect(this)">
+                        </div>
+
+                        <input type="text" id="new-item-icon" placeholder="أو أيقونة بديلة (مثال: 🌯)" value="🥙">
+                        <button class="btn btn-success" onclick="adminAddItem()">+ إضافة للمنيو</button>
+                    </div>
+
+                    <h4 style="margin-bottom:10px;">الأصناف الحالية (تعديل الصور والأسعار مباشرة)</h4>
+                    <div style="overflow-x:auto;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>الصورة</th>
+                                    <th>الصنف</th>
+                                    <th>القسم</th>
+                                    <th>السعر الحالي</th>
+                                    <th>قبل الخصم</th>
+                                    <th>تغيير الصورة</th>
+                                    <th>حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-menu-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- تبويب إدارة أكواد الخصم -->
+                <div id="admin-promo-tab" style="display:none;">
+                    <h4 style="margin-bottom:10px;">إنشاء كود خصم جديد</h4>
+                    <div class="admin-grid">
+                        <input type="text" id="new-promo-code" placeholder="كود الخصم (مثال: VIP20)" style="text-transform:uppercase;">
+                        <input type="number" id="new-promo-percent" placeholder="نسبة الخصم % (مثال: 15)" min="1" max="90">
+                        <button class="btn btn-success" onclick="adminAddPromo()">+ إضافة الكود</button>
+                    </div>
+
+                    <h4 style="margin-bottom:10px;">أكواد الخصم الفعالة</h4>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>كود الخصم</th>
+                                <th>نسبة الخصم</th>
+                                <th>حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-promo-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="branches-section" id="branches">
+        <div class="section-header" style="margin-bottom: 1rem;">
+            <h2 style="color: #fbbf24;">فروعنا وأرقام التوصيل في سيدي سالم</h2>
+            <p style="color: #d1d5db;">نستقبل طلباتكم يومياً على مدار الأسبوع</p>
+        </div>
+        <div class="branches-grid">
+            <div class="branch-card">
+                <h3>📍 فرع شارع 23 يوليو</h3>
+                <p><strong>العنوان:</strong> شارع 23 يوليو - بجوار فودافون - سيدي سالم</p>
+                <div class="phone-links">
+                    <a href="tel:01090065602" class="phone-pill">📞 01090065602</a>
+                    <a href="tel:01010540918" class="phone-pill">📞 01010540918</a>
+                    <a href="tel:01151427722" class="phone-pill">📞 01151427722</a>
+                </div>
+            </div>
+            <div class="branch-card">
+                <h3>📍 فرع التفتيش</h3>
+                <p><strong>العنوان:</strong> منطقة التفتيش - طريق محرم - سيدي سالم</p>
+                <div class="phone-links">
+                    <a href="tel:01070852502" class="phone-pill">📞 01070852502</a>
+                    <a href="tel:01285580480" class="phone-pill">📞 01285580480</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 مطعم حور الشام - سيدي سالم. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <script>
+        const ADMIN_PASS = "1234";
+
+        const catNamesMap = {
+            shawarma: "شاورما وفتات",
+            meals: "وجبات وبروستد",
+            crepe: "كريب",
+            sides: "مقبلات"
+        };
+
+        const defaultMenu = [
+            { id: 1, name: "ساندوتش شاورما سوري", desc: "شاورما دجاج متبلة مع صوص تومية وخيار مخلل في خبز صاج محمص", price: 65, oldPrice: null, category: "shawarma", icon: "🌯", image: null },
+            { id: 2, name: "بوكس شاورما عربي (عرض خاص)", desc: "قطع شاورما سوري مقطعة مع بطاطس مقلية وتومية وكول سلو ومخلل", price: 90, oldPrice: 110, category: "shawarma", icon: "🍱", image: null },
+            { id: 3, name: "فتة شاورما حور الشام", desc: "أرز بسمتي مبهر، خبز محمص، شاورما سوري، وصوص تومية غني", price: 115, oldPrice: null, category: "shawarma", icon: "🍲", image: null },
+            { id: 4, name: "وجبة بروستد 4 قطع (عرض التوفير)", desc: "4 قطع دجاج مقرمش، بطاطس، أرز بسمتي، كول سلو، وخبز", price: 145, oldPrice: 170, category: "meals", icon: "🍗", image: null },
+            { id: 5, name: "وجبة نصف فرخة مشوية", desc: "نصف دجاجة مشوية على الفحم مع أرز بسمتي وسلطات وطحينة", price: 170, oldPrice: null, category: "meals", icon: "🍖", image: null },
+            { id: 6, name: "كريب شاورما فراخ", desc: "كريب محشو شاورما سوري، جبنة موتزاريلا، بطاطس، وصوصات", price: 85, oldPrice: null, category: "crepe", icon: "🌮", image: null },
+            { id: 7, name: "كريب زنجر سوبريم", desc: "قطع دجاج زنجر مقرمشة، تركي مدخن، جبنة موتزاريلا، وصوص حار", price: 95, oldPrice: 110, category: "crepe", icon: "🌮", image: null },
+            { id: 8, name: "علبة تومية سوري", desc: "صوص تومية سوري كريمي محضر يومياً", price: 15, oldPrice: null, category: "sides", icon: "🥣", image: null }
+        ];
+
+        const defaultPromos = [
+            { code: "HOOR10", percent: 10 },
+            { code: "SHAM20", percent: 20 }
+        ];
+
+        let menuData = JSON.parse(localStorage.getItem('hoor_menu_v3')) || defaultMenu;
+        let promoCodes = JSON.parse(localStorage.getItem('hoor_promos_v3')) || defaultPromos;
+        let cart = JSON.parse(localStorage.getItem('hoor_cart_v3')) || [];
+        let activePromo = null;
+        let currentCategory = 'all';
+        let pendingNewImageBase64 = null;
+
+        function saveAllStorage() {
+            try {
+                localStorage.setItem('hoor_menu_v3', JSON.stringify(menuData));
+                localStorage.setItem('hoor_promos_v3', JSON.stringify(promoCodes));
+                localStorage.setItem('hoor_cart_v3', JSON.stringify(cart));
+            } catch (e) {
+                alert("⚠️ مساحة تخزين المتصفح ممتلئة بسبب حجم الصور. يفضل استخدام صور أصغر حجماً.");
+            }
+        }
+
+        // --- ضغط وتحويل الصورة إلى Base64 لحفظها محلياً بسلاسة ---
+        function compressImageFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 500;
+                    const scaleSize = MAX_WIDTH / img.width;
+                    canvas.width = img.width > MAX_WIDTH ? MAX_WIDTH : img.width;
+                    canvas.height = img.width > MAX_WIDTH ? img.height * scaleSize : img.height;
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+                    callback(dataUrl);
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleNewImageSelect(input) {
+            if (input.files && input.files[0]) {
+                compressImageFile(input.files[0], (base64) => {
+                    pendingNewImageBase64 = base64;
+                    document.getElementById('new-file-label').innerText = "✅ تم تجهيز الصورة";
+                    document.getElementById('new-file-label').style.background = "#bbf7d0";
+                });
+            }
+        }
+
+        function adminUpdateItemImage(id, input) {
+            if (input.files && input.files[0]) {
+                compressImageFile(input.files[0], (base64) => {
+                    const item = menuData.find(i => i.id === id);
+                    if (item) {
+                        item.image = base64;
+                        saveAllStorage();
+                        renderAdminTables();
+                        renderMenu();
+                    }
+                });
+            }
+        }
+
+        function adminRemoveItemImage(id) {
+            const item = menuData.find(i => i.id === id);
+            if (item) {
+                item.image = null;
+                saveAllStorage();
+                renderAdminTables();
+                renderMenu();
+            }
+        }
+
+        // --- عرض المنيو للعملاء ---
+        function setCategory(category, btn) {
+            currentCategory = category;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            const searchTerm = document.getElementById('search-input').value.trim().toLowerCase();
+
+            const filtered = menuData.filter(item => {
+                const isOffer = item.oldPrice && item.oldPrice > item.price;
+                const matchCat = currentCategory === 'all' || (currentCategory === 'offers' ? isOffer : item.category === currentCategory);
+                const matchSearch = item.name.toLowerCase().includes(searchTerm) || item.desc.toLowerCase().includes(searchTerm);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding:2rem; color:#64748b;">لا توجد أصناف مطابقة.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const hasDiscount = item.oldPrice && item.oldPrice > item.price;
+                const discountPct = hasDiscount ? Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100) : 0;
+                const mediaContent = item.image 
+                    ? `<img src="${item.image}" alt="${item.name}">` 
+                    : `<span>${item.icon || '🥙'}</span>`;
+
+                return `
+                <div class="card">
+                    <div class="card-media-top">
+                        ${mediaContent}
+                        <span class="cat-tag">${catNamesMap[item.category] || 'وجبات'}</span>
+                        ${hasDiscount ? `<span class="discount-badge">خصم ${discountPct}%</span>` : ''}
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3>${item.name}</h3>
+                            <p>${item.desc}</p>
+                        </div>
+                        <div class="card-footer">
+                            <div class="price-wrap">
+                                ${hasDiscount ? `<span class="old-price">${item.oldPrice} ج.م</span>` : ''}
+                                <span class="price">${item.price} ج.م</span>
+                            </div>
+                            <button class="add-btn" onclick="addToCart(${item.id})">+ أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // --- السلة والخصومات ---
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+            document.getElementById('cart-overlay').classList.toggle('open');
+        }
+
+        function addToCart(id) {
+            const item = menuData.find(p => p.id === id);
+            if (!item) return;
+            const existing = cart.find(c => c.id === id);
+            if (existing) existing.qty++;
+            else cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+            saveAllStorage();
+            updateCartUI();
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+            saveAllStorage();
+            updateCartUI();
+        }
+
+        function applyPromoCode() {
+            const inputCode = document.getElementById('promo-input').value.trim().toUpperCase();
+            const msgEl = document.getElementById('promo-msg');
+            const found = promoCodes.find(p => p.code === inputCode);
+
+            if (found) {
+                activePromo = found;
+                msgEl.style.color = "var(--success)";
+                msgEl.innerText = `✅ تم تطبيق خصم ${found.percent}% بنجاح!`;
+            } else {
+                activePromo = null;
+                msgEl.style.color = "var(--accent)";
+                msgEl.innerText = "❌ كود الخصم غير صحيح أو منتهي.";
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const itemsContainer = document.getElementById('cart-items');
+            let subtotal = 0, count = 0;
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `<p style="text-align:center; color:#94a3b8; margin-top:2rem;">السلة فارغة حالياً</p>`;
+            } else {
+                itemsContainer.innerHTML = cart.map(item => {
+                    subtotal += item.price * item.qty;
+                    count += item.qty;
+                    return `
+                        <div class="cart-item">
+                            <div>
+                                <strong>${item.name}</strong><br>
+                                <small style="color:var(--accent); font-weight:bold;">${item.price * item.qty} ج.م</small>
+                            </div>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                                <span>${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                            </div>
+                        </div>`;
+                }).join('');
+            }
+
+            let discountAmount = 0;
+            if (activePromo && subtotal > 0) {
+                discountAmount = Math.round((subtotal * activePromo.percent) / 100);
+                document.getElementById('discount-row').style.display = 'flex';
+                document.getElementById('applied-code-name').innerText = `${activePromo.code} - ${activePromo.percent}%`;
+                document.getElementById('cart-discount').innerText = discountAmount;
+            } else {
+                document.getElementById('discount-row').style.display = 'none';
+            }
+
+            const finalTotal = Math.max(0, subtotal - discountAmount);
+            document.getElementById('cart-subtotal').innerText = subtotal;
+            document.getElementById('cart-total').innerText = finalTotal;
+            document.getElementById('nav-cart-count').innerText = count;
+            document.getElementById('float-cart-count').innerText = count;
+        }
+
+        function sendWhatsApp() {
+            if (cart.length === 0) return alert('يرجى إضافة وجبات إلى السلة أولاً!');
+            const branchSelect = document.getElementById('branch-select');
+            const branchPhone = branchSelect.value;
+            const branchName = branchSelect.options[branchSelect.selectedIndex].text;
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            const notes = document.getElementById('customer-notes').value.trim();
+
+            if (!name || !phone || !address) return alert('يرجى إدخال الاسم ورقم الموبايل والعنوان بالتفصيل');
+
+            let message = `*طلب جديد - مطعم حور الشام (سيدي سالم)*
+`;
+            message += `🏪 *الفرع:* ${branchName}
+👤 *الاسم:* ${name}
+📱 *الموبايل:* ${phone}
+📍 *العنوان:* ${address}
+`;
+            if (notes) message += `📝 *ملاحظات:* ${notes}
+`;
+            message += `
+*تفاصيل الطلب:*
+`;
+
+            let subtotal = 0;
+            cart.forEach(item => {
+                message += `• ${item.name} × ${item.qty} = ${item.price * item.qty} ج.م
+`;
+                subtotal += item.price * item.qty;
+            });
+
+            if (activePromo) {
+                const disc = Math.round((subtotal * activePromo.percent) / 100);
+                message += `
+💵 المجموع الفرعي: ${subtotal} ج.م`;
+                message += `
+🎟️ كود الخصم (${activePromo.code}): -${disc} ج.م`;
+                message += `
+💰 *الإجمالي النهائي بعد الخصم: ${subtotal - disc} ج.م*`;
+            } else {
+                message += `
+💰 *الإجمالي المطلوب: ${subtotal} ج.م*`;
+            }
+
+            window.open(`https://wa.me/${branchPhone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // --- لوحة التحكم (Admin Panel) ---
+        function openAdminLogin() {
+            const pass = prompt("أدخل كلمة مرور لوحة التحكم (الافتراضية: 1234):");
+            if (pass === ADMIN_PASS) {
+                renderAdminTables();
+                document.getElementById('admin-modal').classList.add('open');
+            } else if (pass !== null) {
+                alert("❌ كلمة المرور غير صحيحة!");
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.remove('open');
+        }
+
+        function switchAdminTab(tabId, btn) {
+            document.getElementById('admin-menu-tab').style.display = 'none';
+            document.getElementById('admin-promo-tab').style.display = 'none';
+            document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).style.display = 'block';
+            btn.classList.add('active');
+        }
+
+        function adminAddItem() {
+            const name = document.getElementById('new-item-name').value.trim();
+            const desc = document.getElementById('new-item-desc').value.trim();
+            const category = document.getElementById('new-item-cat').value;
+            const price = parseFloat(document.getElementById('new-item-price').value);
+            const oldPriceVal = parseFloat(document.getElementById('new-item-old-price').value);
+            const icon = document.getElementById('new-item-icon').value.trim() || "🥙";
+
+            if (!name || !price) return alert("يرجى إدخال اسم الصنف والسعر الحالي");
+
+            menuData.push({
+                id: Date.now(),
+                name,
+                desc: desc || "وجبة شهية من مطعم حور الشام",
+                category,
+                price,
+                oldPrice: oldPriceVal > price ? oldPriceVal : null,
+                icon,
+                image: pendingNewImageBase64
+            });
+
+            saveAllStorage();
+            renderAdminTables();
+            renderMenu();
+
+            // إعادة تعيين الحقول
+            document.getElementById('new-item-name').value = '';
+            document.getElementById('new-item-desc').value = '';
+            document.getElementById('new-item-price').value = '';
+            document.getElementById('new-item-old-price').value = '';
+            document.getElementById('new-item-file').value = '';
+            pendingNewImageBase64 = null;
+            document.getElementById('new-file-label').innerText = "📷 اختر صورة من الجهاز";
+            document.getElementById('new-file-label').style.background = "#e2e8f0";
+        }
+
+        function adminUpdatePrice(id, newPrice, newOldPrice) {
+            const item = menuData.find(i => i.id === id);
+            if (!item) return;
+            item.price = parseFloat(newPrice) || item.price;
+            const op = parseFloat(newOldPrice);
+            item.oldPrice = op > item.price ? op : null;
+            saveAllStorage();
+            renderMenu();
+        }
+
+        function adminDeleteItem(id) {
+            if (!confirm("هل تريد حذف هذا الصنف؟")) return;
+            menuData = menuData.filter(i => i.id !== id);
+            saveAllStorage();
+            renderAdminTables();
+            renderMenu();
+        }
+
+        function adminAddPromo() {
+            const code = document.getElementById('new-promo-code').value.trim().toUpperCase();
+            const percent = parseInt(document.getElementById('new-promo-percent').value);
+            if (!code || !percent || percent < 1 || percent > 90) return alert("أدخل كود صحيح ونسبة خصم بين 1 و 90%");
+
+            promoCodes = promoCodes.filter(p => p.code !== code);
+            promoCodes.push({ code, percent });
+            saveAllStorage();
+            renderAdminTables();
+
+            document.getElementById('new-promo-code').value = '';
+            document.getElementById('new-promo-percent').value = '';
+        }
+
+        function adminDeletePromo(code) {
+            promoCodes = promoCodes.filter(p => p.code !== code);
+            saveAllStorage();
+            renderAdminTables();
+        }
+
+        function renderAdminTables() {
+            document.getElementById('admin-menu-list').innerHTML = menuData.map(item => {
+                const thumbHtml = item.image 
+                    ? `<img src="${item.image}" class="thumb-preview">` 
+                    : `<span style="font-size:1.8rem;">${item.icon}</span>`;
+
+                return `
+                <tr>
+                    <td style="text-align:center;">${thumbHtml}</td>
+                    <td><strong>${item.name}</strong></td>
+                    <td>${catNamesMap[item.category]}</td>
+                    <td><input type="number" style="width:75px;" value="${item.price}" onchange="adminUpdatePrice(${item.id}, this.value, this.parentElement.nextElementSibling.firstChild.value)"></td>
+                    <td><input type="number" style="width:75px;" value="${item.oldPrice || ''}" placeholder="بدون" onchange="adminUpdatePrice(${item.id}, this.parentElement.previousElementSibling.firstChild.value, this.value)"></td>
+                    <td>
+                        <label class="upload-label" style="padding:4px 8px; font-size:0.8rem; width:auto;" for="edit-img-${item.id}">📷 رفع صورة</label>
+                        <input type="file" id="edit-img-${item.id}" accept="image/*" style="display:none;" onchange="adminUpdateItemImage(${item.id}, this)">
+                        ${item.image ? `<button class="btn btn-danger" style="padding:4px 6px; font-size:0.75rem; margin-top:4px;" onclick="adminRemoveItemImage(${item.id})">إزالة الصورة</button>` : ''}
+                    </td>
+                    <td><button class="btn btn-danger" style="padding:4px 10px;" onclick="adminDeleteItem(${item.id})">حذف</button></td>
+                </tr>`;
+            }).join('');
+
+            document.getElementById('admin-promo-list').innerHTML = promoCodes.map(p => `
+                <tr>
+                    <td><strong>${p.code}</strong></td>
+                    <td>${p.percent}%</td>
+                    <td><button class="btn btn-danger" style="padding:4px 10px;" onclick="adminDeletePromo('${p.code}')">حذف</button></td>
+                </tr>
+            `).join('');
+        }
+
+        renderMenu();
+        updateCartUI();
+    </script>
+</body>
+</html>
